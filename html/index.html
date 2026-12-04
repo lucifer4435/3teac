@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palavra Mistério | Características Físicas e Tipos de Transmissão de Dados</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="bg-overlay"></div>
+
+  <header>
+    <div class="logos">
+      <span class="logo-item">PESSOAS 2030</span>
+      <span class="logo-item">PORTUGAL 2030</span>
+      <span class="logo-item">União Europeia</span>
+      <span class="logo-item">República Portuguesa</span>
+      <span class="logo-item">aert3</span>
+    </div>
+    <h1>PALAVRA MISTÉRIO</h1>
+    <div class="subtitle">Características Físicas e Tipos de Transmissão de Dados</div>
+    <div class="meta">
+      Curso Profissional de Técnico de Eletrónica, Automação e Computadores<br>
+      UFCD 6127 – Redes – Comunicação de Dados<br>
+      Disciplina: Automação e Computadores
+    </div>
+  </header>
+
+  <div class="game-container" id="app">
+
+    <!-- Start Screen -->
+    <div class="start-screen" id="startScreen">
+      <h2>Descobre o termo técnico!</h2>
+      <p><span class="total-rondas">20</span> rondas • Estilo Wordle • Dica custa 20 pontos</p>
+      <div class="rules">
+        <ul>
+          <li>🟩 <strong>Verde</strong> – letra na posição correta</li>
+          <li>🟨 <strong>Amarelo</strong> – letra existe, mas noutra posição</li>
+          <li>⬜ <strong>Cinza</strong> – letra não existe na palavra</li>
+          <li>Máximo de <strong>6 tentativas</strong> por palavra</li>
+          <li>Só são aceites <strong>palavras que existem</strong></li>
+          <li>Precisas de ajuda? Clica em <strong>💡 Pedir dica</strong> (custa <strong>20 pontos</strong>)</li>
+          <li>No final de cada ronda vê a definição completa</li>
+          <li>🪙 Ganhas <strong>pontos</strong> ao acertar (mais se usares menos tentativas) e gastas na <strong>🛒 Loja</strong></li>
+          <li>🔊 Sons de feedback + fundo reativo</li>
+        </ul>
+      </div>
+      <button class="btn" onclick="startGame()">Começar o Jogo</button>
+      <button class="rank-btn" onclick="abrirRanking()">🏆 Ver Top 10</button>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" style="display:none;">
+      <div class="wallet-bar">
+        <span class="wallet" id="walletPts">🪙 0 pontos</span>
+        <button class="shop-btn" onclick="abrirLoja()">🛒 Loja</button>
+      </div>
+
+      <div class="progress">
+        <span id="roundLabel">Ronda 1/20</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:10%"></div></div>
+        <span id="attemptsLeft">6 tentativas</span>
+      </div>
+
+      <div class="board" id="board"></div>
+
+      <button class="hint-btn" id="hintBtn" onclick="showHint()">💡 Pedir dica (20 🪙)</button>
+
+      <div class="extra-clues" id="extraClues"></div>
+
+      <div class="hint-box" id="hintBox">
+        <div class="hint-label">💡 Pista</div>
+        <div id="hintText"></div>
+      </div>
+
+      <div class="message" id="message"></div>
+
+      <div class="result-card" id="resultCard">
+        <div id="resultTitle"></div>
+        <div class="result-points" id="resultPoints"></div>
+        <div class="result-word" id="resultWord"></div>
+        <div class="result-def" id="resultDef"></div>
+        <button class="btn" id="nextBtn" onclick="nextRound()">Próxima Ronda</button>
+      </div>
+
+      <div class="keyboard" id="keyboard"></div>
+    </div>
+
+    <!-- End Screen -->
+    <div class="end-screen" id="endScreen" style="display:none;">
+      <h2>Fim do Jogo!</h2>
+      <p>Parabéns por completares as <span class="total-rondas">20</span> rondas sobre Características Físicas e Tipos de Transmissão de Dados.</p>
+      <div class="score-final" id="finalScore"></div>
+      <p id="scoreMsg"></p>
+      <p id="endPoints" style="color:#fde047;font-weight:700;margin:10px 0;"></p>
+      <div id="rankEntry">
+        <p style="color:var(--text);margin-bottom:6px;">Escreve o teu nome para entrares no ranking:</p>
+        <input class="rank-input" id="rankName" maxlength="20" placeholder="O teu nome" autocomplete="off">
+        <br>
+        <button class="btn" id="rankSave" onclick="guardarRanking()" disabled>Guardar no Top 10</button>
+      </div>
+      <div id="rankBoard"></div>
+      <button class="btn" id="restartBtn" style="display:none;" onclick="location.reload()">Jogar Novamente</button>
+    </div>
+  </div>
+
+  <footer>
+    Recurso digital criado no âmbito da ficha de trabalho – Características Físicas e Tipos de Transmissão de Dados<br>
+    Cofinanciado por: Pessoas 2030 | Portugal 2030 | União Europeia | República Portuguesa<br>
+    <div class="footer-logos">
+      <span class="logo-item">PESSOAS 2030</span>
+      <span class="logo-item">PORTUGAL 2030</span>
+      <span class="logo-item">UE</span>
+      <span class="logo-item">aert3</span>
+    </div>
+  </footer>
+
+  <div class="shop-overlay" id="shopOverlay" onclick="if(event.target===this)fecharLoja()">
+    <div class="shop-modal">
+      <div class="shop-head">
+        <h3>🛒 Loja</h3>
+        <span class="wallet" id="shopPts">🪙 0</span>
+        <button class="shop-close" onclick="fecharLoja()" title="Fechar">✕</button>
+      </div>
+      <div id="shopItems"></div>
+      <div class="shop-msg" id="shopMsg"></div>
+    </div>
+  </div>
+
+  <div class="shop-overlay" id="rankOverlay" onclick="if(event.target===this)fecharRanking()">
+    <div class="shop-modal">
+      <div class="shop-head">
+        <h3>🏆 Top 10</h3>
+        <button class="shop-close" onclick="fecharRanking()" title="Fechar">✕</button>
+      </div>
+      <div id="rankModalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
