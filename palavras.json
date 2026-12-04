@@ -1,0 +1,122 @@
+[
+  {
+    "word": "ATENUACAO",
+    "display": "ATENUAÇÃO",
+    "hint": "Perda de potência do sinal à medida que se propaga pelo meio.",
+    "def": "Atenuação: redução da amplitude/potência de um sinal durante a sua propagação no meio de transmissão. Mede-se normalmente em dB."
+  },
+  {
+    "word": "DISTORCAO",
+    "display": "DISTORÇÃO",
+    "hint": "Alteração da forma original da onda do sinal.",
+    "def": "Distorção: alteração da forma de onda do sinal, que pode ser de amplitude, de fase ou de atraso, dificultando a recuperação correta da informação."
+  },
+  {
+    "word": "AMPLITUDE",
+    "display": "AMPLITUDE",
+    "hint": "Intensidade ou altura máxima de um sinal.",
+    "def": "Amplitude: medida da intensidade ou da altura máxima de uma onda. Na modulação AM, a informação é codificada variando a amplitude da portadora."
+  },
+  {
+    "word": "MODULACAO",
+    "display": "MODULAÇÃO",
+    "hint": "Processo de modificar uma onda portadora com a informação a transmitir.",
+    "def": "Modulação: técnica que consiste em alterar um ou mais parâmetros (amplitude, frequência ou fase) de uma onda portadora de alta frequência de acordo com o sinal de informação."
+  },
+  {
+    "word": "DEMODULAR",
+    "display": "DEMODULAR",
+    "hint": "Operação feita no recetor para recuperar a informação original.",
+    "def": "Demodular: processo inverso da modulação. O recetor extrai o sinal de informação da onda portadora que foi modulada no emissor."
+  },
+  {
+    "word": "PORTADORA",
+    "display": "PORTADORA",
+    "hint": "Onda de alta frequência que transporta a informação modulada.",
+    "def": "Portadora: onda de frequência constante e elevada cujos parâmetros (amplitude, frequência ou fase) são alterados pela modulação para transportar a informação."
+  },
+  {
+    "word": "ANALOGICO",
+    "display": "ANALÓGICO",
+    "hint": "Sinal que varia de forma contínua ao longo do tempo.",
+    "def": "Analógico: diz-se do sinal que pode assumir um número infinito de valores, variando de forma contínua. Contrasta com o sinal digital, que usa níveis discretos."
+  },
+  {
+    "word": "CABECALHO",
+    "display": "CABEÇALHO",
+    "hint": "Parte inicial da trama com informação de controlo.",
+    "def": "Cabeçalho: parte inicial de uma trama que contém informação de controlo, como endereços de origem e destino, necessária para entregar e interpretar os dados."
+  },
+  {
+    "word": "PROTOCOLO",
+    "display": "PROTOCOLO",
+    "hint": "Conjunto de regras que define como os dados são trocados.",
+    "def": "Protocolo: conjunto de regras e formatos que define como os dispositivos trocam dados numa rede, incluindo a estrutura das tramas e o controlo de erros."
+  },
+  {
+    "word": "SINCRONIA",
+    "display": "SINCRONIA",
+    "hint": "Acordo de tempo entre emissor e recetor na transmissão.",
+    "def": "Sincronia: coordenação temporal entre emissor e recetor, para que o recetor saiba quando começa e termina cada bit ou trama. Na transmissão síncrona usa-se um relógio comum."
+  },
+  {
+    "word": "REPETIDOR",
+    "display": "REPETIDOR",
+    "hint": "Equipamento que regenera e retransmite o sinal para vencer a atenuação.",
+    "def": "Repetidor: dispositivo que recebe um sinal enfraquecido, regenera-o e retransmite-o, permitindo aumentar a distância máxima de um segmento de rede."
+  },
+  {
+    "word": "BLINDAGEM",
+    "display": "BLINDAGEM",
+    "hint": "Revestimento metálico que protege o cabo de interferências.",
+    "def": "Blindagem: camada condutora (malha ou folha metálica) que envolve os condutores de um cabo e reduz a interferência eletromagnética e a diafonia."
+  },
+  {
+    "word": "INTERVALO",
+    "display": "INTERVALO",
+    "hint": "Fatia de tempo atribuída a cada fonte na multiplexagem TDM.",
+    "def": "Intervalo (time slot): fração de tempo em que cada fonte pode transmitir na multiplexagem por divisão de tempo (TDM), partilhando o mesmo canal."
+  },
+  {
+    "word": "CODIFICAR",
+    "display": "CODIFICAR",
+    "hint": "Representar a informação com um conjunto de símbolos ou sinais.",
+    "def": "Codificar: converter a informação (bits) em sinais elétricos, óticos ou eletromagnéticos adequados à transmissão, por exemplo com os códigos NRZ ou Manchester."
+  },
+  {
+    "word": "INTERFACE",
+    "display": "INTERFACE",
+    "hint": "Ponto de ligação entre um dispositivo e o meio de transmissão.",
+    "def": "Interface: ponto de ligação entre um dispositivo e a rede ou entre duas camadas, que define as características elétricas, mecânicas e funcionais da ligação."
+  },
+  {
+    "word": "COMUTADOR",
+    "display": "COMUTADOR",
+    "hint": "Equipamento que encaminha as tramas entre as suas portas.",
+    "def": "Comutador (switch): equipamento que recebe tramas e as encaminha apenas para a porta de destino, com base nos endereços MAC, reduzindo colisões."
+  },
+  {
+    "word": "SEQUENCIA",
+    "display": "SEQUÊNCIA",
+    "hint": "Ordem em que os bits ou os dados são enviados.",
+    "def": "Sequência: ordem em que os bits, os bytes ou as tramas são transmitidos. Na transmissão em série os bits seguem uma a uma, numa sequência única."
+  },
+  {
+    "word": "ENQUADRAR",
+    "display": "ENQUADRAR",
+    "hint": "Dividir o fluxo de bits em unidades com início e fim definidos.",
+    "def": "Enquadrar (framing): dividir o fluxo de bits em tramas, marcando o início e o fim de cada uma para que o recetor saiba onde começa e acaba a informação."
+  },
+  {
+    "word": "MENSAGENS",
+    "display": "MENSAGENS",
+    "hint": "Informação completa que o emissor envia ao recetor.",
+    "def": "Mensagens: unidades de informação trocadas entre emissor e recetor. Para serem transmitidas são divididas em tramas, que atravessam o meio de transmissão."
+  },
+  {
+    "word": "ESPECTRAL",
+    "display": "ESPECTRAL",
+    "hint": "Relativo à distribuição das frequências de um sinal.",
+    "def": "Espectral: relativo ao espectro, isto é, ao conjunto de frequências que compõem um sinal. A largura de banda espectral indica o intervalo de frequências ocupado."
+  }
+]
